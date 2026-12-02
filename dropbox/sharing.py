@@ -7620,6 +7620,8 @@ class PermissionDeniedReason(bb.Union):
         Folder is inside of another shared folder.
     :ivar PermissionDeniedReason.restricted_by_parent_folder:
         Policy cannot be changed due to restrictions from parent folder.
+    :ivar PermissionDeniedReason.folder_contains_shared_folder:
+        Folder contains another shared folder.
     """
 
     _catch_all = "other"
@@ -7651,6 +7653,8 @@ class PermissionDeniedReason(bb.Union):
     folder_is_inside_shared_folder = None
     # Attribute is overwritten below the class definition
     restricted_by_parent_folder = None
+    # Attribute is overwritten below the class definition
+    folder_contains_shared_folder = None
     # Attribute is overwritten below the class definition
     other = None
 
@@ -7784,6 +7788,14 @@ class PermissionDeniedReason(bb.Union):
         :rtype: bool
         """
         return self._tag == "insufficient_plan"
+
+    def is_folder_contains_shared_folder(self):
+        """
+        Check if the union tag is ``folder_contains_shared_folder``.
+
+        :rtype: bool
+        """
+        return self._tag == "folder_contains_shared_folder"
 
     def is_other(self):
         """
@@ -12005,6 +12017,10 @@ class UnshareFolderError(bb.Union):
         The current user does not have permission to perform this action.
     :ivar UnshareFolderError.too_many_files:
         This shared folder has too many files to be unshared.
+    :ivar UnshareFolderError.folder_is_inside_shared_folder:
+        This shared folder is inside another shared folder
+    :ivar UnshareFolderError.folder_contains_shared_folder:
+        This shared folder contains another shared folder.
     """
 
     _catch_all = "other"
@@ -12014,6 +12030,10 @@ class UnshareFolderError(bb.Union):
     no_permission = None
     # Attribute is overwritten below the class definition
     too_many_files = None
+    # Attribute is overwritten below the class definition
+    folder_is_inside_shared_folder = None
+    # Attribute is overwritten below the class definition
+    folder_contains_shared_folder = None
     # Attribute is overwritten below the class definition
     other = None
 
@@ -12059,6 +12079,22 @@ class UnshareFolderError(bb.Union):
         :rtype: bool
         """
         return self._tag == "too_many_files"
+
+    def is_folder_is_inside_shared_folder(self):
+        """
+        Check if the union tag is ``folder_is_inside_shared_folder``.
+
+        :rtype: bool
+        """
+        return self._tag == "folder_is_inside_shared_folder"
+
+    def is_folder_contains_shared_folder(self):
+        """
+        Check if the union tag is ``folder_contains_shared_folder``.
+
+        :rtype: bool
+        """
+        return self._tag == "folder_contains_shared_folder"
 
     def is_other(self):
         """
@@ -14821,6 +14857,7 @@ PermissionDeniedReason._user_not_on_team_validator = bv.Void()
 PermissionDeniedReason._folder_is_inside_shared_folder_validator = bv.Void()
 PermissionDeniedReason._restricted_by_parent_folder_validator = bv.Void()
 PermissionDeniedReason._insufficient_plan_validator = InsufficientPlan_validator
+PermissionDeniedReason._folder_contains_shared_folder_validator = bv.Void()
 PermissionDeniedReason._other_validator = bv.Void()
 PermissionDeniedReason._tagmap = {
     "user_not_same_team_as_owner": PermissionDeniedReason._user_not_same_team_as_owner_validator,
@@ -14838,6 +14875,7 @@ PermissionDeniedReason._tagmap = {
     "folder_is_inside_shared_folder": PermissionDeniedReason._folder_is_inside_shared_folder_validator,
     "restricted_by_parent_folder": PermissionDeniedReason._restricted_by_parent_folder_validator,
     "insufficient_plan": PermissionDeniedReason._insufficient_plan_validator,
+    "folder_contains_shared_folder": PermissionDeniedReason._folder_contains_shared_folder_validator,
     "other": PermissionDeniedReason._other_validator,
 }
 
@@ -14866,6 +14904,9 @@ PermissionDeniedReason.folder_is_inside_shared_folder = PermissionDeniedReason(
 )
 PermissionDeniedReason.restricted_by_parent_folder = PermissionDeniedReason(
     "restricted_by_parent_folder"
+)
+PermissionDeniedReason.folder_contains_shared_folder = PermissionDeniedReason(
+    "folder_contains_shared_folder"
 )
 PermissionDeniedReason.other = PermissionDeniedReason("other")
 
@@ -15779,18 +15820,28 @@ UnshareFolderError._access_error_validator = SharedFolderAccessError_validator
 UnshareFolderError._team_folder_validator = bv.Void()
 UnshareFolderError._no_permission_validator = bv.Void()
 UnshareFolderError._too_many_files_validator = bv.Void()
+UnshareFolderError._folder_is_inside_shared_folder_validator = bv.Void()
+UnshareFolderError._folder_contains_shared_folder_validator = bv.Void()
 UnshareFolderError._other_validator = bv.Void()
 UnshareFolderError._tagmap = {
     "access_error": UnshareFolderError._access_error_validator,
     "team_folder": UnshareFolderError._team_folder_validator,
     "no_permission": UnshareFolderError._no_permission_validator,
     "too_many_files": UnshareFolderError._too_many_files_validator,
+    "folder_is_inside_shared_folder": UnshareFolderError._folder_is_inside_shared_folder_validator,
+    "folder_contains_shared_folder": UnshareFolderError._folder_contains_shared_folder_validator,
     "other": UnshareFolderError._other_validator,
 }
 
 UnshareFolderError.team_folder = UnshareFolderError("team_folder")
 UnshareFolderError.no_permission = UnshareFolderError("no_permission")
 UnshareFolderError.too_many_files = UnshareFolderError("too_many_files")
+UnshareFolderError.folder_is_inside_shared_folder = UnshareFolderError(
+    "folder_is_inside_shared_folder"
+)
+UnshareFolderError.folder_contains_shared_folder = UnshareFolderError(
+    "folder_contains_shared_folder"
+)
 UnshareFolderError.other = UnshareFolderError("other")
 
 UpdateFileMemberArgs.file.validator = PathOrId_validator
