@@ -18473,6 +18473,17 @@ class EventDetails(bb.Union):
         return cls("sso_remove_logout_url_details", val)
 
     @classmethod
+    def retrieve_frozen_file_details(cls, val):
+        """
+        Create an instance of this class set to the
+        ``retrieve_frozen_file_details`` tag with value ``val``.
+
+        :param RetrieveFrozenFileDetails val:
+        :rtype: EventDetails
+        """
+        return cls("retrieve_frozen_file_details", val)
+
+    @classmethod
     def team_folder_change_status_details(cls, val):
         """
         Create an instance of this class set to the
@@ -24193,6 +24204,14 @@ class EventDetails(bb.Union):
         :rtype: bool
         """
         return self._tag == "sso_remove_logout_url_details"
+
+    def is_retrieve_frozen_file_details(self):
+        """
+        Check if the union tag is ``retrieve_frozen_file_details``.
+
+        :rtype: bool
+        """
+        return self._tag == "retrieve_frozen_file_details"
 
     def is_team_folder_change_status_details(self):
         """
@@ -30324,6 +30343,16 @@ class EventDetails(bb.Union):
             raise AttributeError("tag 'sso_remove_logout_url_details' not set")
         return self._value
 
+    def get_retrieve_frozen_file_details(self):
+        """
+        Only call this if :meth:`is_retrieve_frozen_file_details` is true.
+
+        :rtype: RetrieveFrozenFileDetails
+        """
+        if not self.is_retrieve_frozen_file_details():
+            raise AttributeError("tag 'retrieve_frozen_file_details' not set")
+        return self._value
+
     def get_team_folder_change_status_details(self):
         """
         Only call this if :meth:`is_team_folder_change_status_details` is true.
@@ -33574,6 +33603,9 @@ class EventType(bb.Union):
     :ivar EventType.sso_remove_logout_url:
         (sso) Removed sign-out URL for SSO
     :vartype EventType.sso_remove_logout_url: SsoRemoveLogoutUrlType
+    :ivar EventType.retrieve_frozen_file:
+        (team_folders) Retrieved file from frozen folder
+    :vartype EventType.retrieve_frozen_file: RetrieveFrozenFileType
     :ivar EventType.team_folder_change_status:
         (team_folders) Changed archival status of team folder
     :vartype EventType.team_folder_change_status: TeamFolderChangeStatusType
@@ -39338,6 +39370,17 @@ class EventType(bb.Union):
         return cls("sso_remove_logout_url", val)
 
     @classmethod
+    def retrieve_frozen_file(cls, val):
+        """
+        Create an instance of this class set to the ``retrieve_frozen_file`` tag
+        with value ``val``.
+
+        :param RetrieveFrozenFileType val:
+        :rtype: EventType
+        """
+        return cls("retrieve_frozen_file", val)
+
+    @classmethod
     def team_folder_change_status(cls, val):
         """
         Create an instance of this class set to the
@@ -45013,6 +45056,14 @@ class EventType(bb.Union):
         :rtype: bool
         """
         return self._tag == "sso_remove_logout_url"
+
+    def is_retrieve_frozen_file(self):
+        """
+        Check if the union tag is ``retrieve_frozen_file``.
+
+        :rtype: bool
+        """
+        return self._tag == "retrieve_frozen_file"
 
     def is_team_folder_change_status(self):
         """
@@ -52098,6 +52149,18 @@ class EventType(bb.Union):
             raise AttributeError("tag 'sso_remove_logout_url' not set")
         return self._value
 
+    def get_retrieve_frozen_file(self):
+        """
+        (team_folders) Retrieved file from frozen folder
+
+        Only call this if :meth:`is_retrieve_frozen_file` is true.
+
+        :rtype: RetrieveFrozenFileType
+        """
+        if not self.is_retrieve_frozen_file():
+            raise AttributeError("tag 'retrieve_frozen_file' not set")
+        return self._value
+
     def get_team_folder_change_status(self):
         """
         (team_folders) Changed archival status of team folder
@@ -55210,6 +55273,8 @@ class EventTypeArg(bb.Union):
         (sso) Removed sign-in URL for SSO
     :ivar EventTypeArg.sso_remove_logout_url:
         (sso) Removed sign-out URL for SSO
+    :ivar EventTypeArg.retrieve_frozen_file:
+        (team_folders) Retrieved file from frozen folder
     :ivar EventTypeArg.team_folder_change_status:
         (team_folders) Changed archival status of team folder
     :ivar EventTypeArg.team_folder_create:
@@ -56542,6 +56607,8 @@ class EventTypeArg(bb.Union):
     sso_remove_login_url = None
     # Attribute is overwritten below the class definition
     sso_remove_logout_url = None
+    # Attribute is overwritten below the class definition
+    retrieve_frozen_file = None
     # Attribute is overwritten below the class definition
     team_folder_change_status = None
     # Attribute is overwritten below the class definition
@@ -60662,6 +60729,14 @@ class EventTypeArg(bb.Union):
         :rtype: bool
         """
         return self._tag == "sso_remove_logout_url"
+
+    def is_retrieve_frozen_file(self):
+        """
+        Check if the union tag is ``retrieve_frozen_file``.
+
+        :rtype: bool
+        """
+        return self._tag == "retrieve_frozen_file"
 
     def is_team_folder_change_status(self):
         """
@@ -84749,6 +84824,79 @@ class ResellerSupportSessionStartType(bb.Struct):
 ResellerSupportSessionStartType_validator = bv.Struct(ResellerSupportSessionStartType)
 
 
+class RetrieveFrozenFileDetails(bb.Struct):
+    """
+    Retrieved file from frozen folder.
+
+    :ivar RetrieveFrozenFileDetails.src_asset_index:
+        Source asset position in the Assets list.
+    :ivar RetrieveFrozenFileDetails.dest_asset_index:
+        Destination asset position in the Assets list.
+    :ivar RetrieveFrozenFileDetails.parent_asset_index:
+        Parent asset position in the Assets list.
+    """
+
+    __slots__ = [
+        "_src_asset_index_value",
+        "_dest_asset_index_value",
+        "_parent_asset_index_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, src_asset_index=None, dest_asset_index=None, parent_asset_index=None):
+        self._src_asset_index_value = bb.NOT_SET
+        self._dest_asset_index_value = bb.NOT_SET
+        self._parent_asset_index_value = bb.NOT_SET
+        if src_asset_index is not None:
+            self.src_asset_index = src_asset_index
+        if dest_asset_index is not None:
+            self.dest_asset_index = dest_asset_index
+        if parent_asset_index is not None:
+            self.parent_asset_index = parent_asset_index
+
+    # Instance attribute type: int (validator is set below)
+    src_asset_index = bb.Attribute("src_asset_index")
+
+    # Instance attribute type: int (validator is set below)
+    dest_asset_index = bb.Attribute("dest_asset_index")
+
+    # Instance attribute type: int (validator is set below)
+    parent_asset_index = bb.Attribute("parent_asset_index")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(RetrieveFrozenFileDetails, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+RetrieveFrozenFileDetails_validator = bv.Struct(RetrieveFrozenFileDetails)
+
+
+class RetrieveFrozenFileType(bb.Struct):
+    __slots__ = [
+        "_description_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, description=None):
+        self._description_value = bb.NOT_SET
+        if description is not None:
+            self.description = description
+
+    # Instance attribute type: str (validator is set below)
+    description = bb.Attribute("description")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(RetrieveFrozenFileType, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+RetrieveFrozenFileType_validator = bv.Struct(RetrieveFrozenFileType)
+
+
 class RewindFolderDetails(bb.Struct):
     """
     Rewound a folder.
@@ -106721,6 +106869,7 @@ EventDetails._sso_change_saml_identity_mode_details_validator = (
 EventDetails._sso_remove_cert_details_validator = SsoRemoveCertDetails_validator
 EventDetails._sso_remove_login_url_details_validator = SsoRemoveLoginUrlDetails_validator
 EventDetails._sso_remove_logout_url_details_validator = SsoRemoveLogoutUrlDetails_validator
+EventDetails._retrieve_frozen_file_details_validator = RetrieveFrozenFileDetails_validator
 EventDetails._team_folder_change_status_details_validator = TeamFolderChangeStatusDetails_validator
 EventDetails._team_folder_create_details_validator = TeamFolderCreateDetails_validator
 EventDetails._team_folder_downgrade_details_validator = TeamFolderDowngradeDetails_validator
@@ -107633,6 +107782,7 @@ EventDetails._tagmap = {
     "sso_remove_cert_details": EventDetails._sso_remove_cert_details_validator,
     "sso_remove_login_url_details": EventDetails._sso_remove_login_url_details_validator,
     "sso_remove_logout_url_details": EventDetails._sso_remove_logout_url_details_validator,
+    "retrieve_frozen_file_details": EventDetails._retrieve_frozen_file_details_validator,
     "team_folder_change_status_details": EventDetails._team_folder_change_status_details_validator,
     "team_folder_create_details": EventDetails._team_folder_create_details_validator,
     "team_folder_downgrade_details": EventDetails._team_folder_downgrade_details_validator,
@@ -108454,6 +108604,7 @@ EventType._sso_change_saml_identity_mode_validator = SsoChangeSamlIdentityModeTy
 EventType._sso_remove_cert_validator = SsoRemoveCertType_validator
 EventType._sso_remove_login_url_validator = SsoRemoveLoginUrlType_validator
 EventType._sso_remove_logout_url_validator = SsoRemoveLogoutUrlType_validator
+EventType._retrieve_frozen_file_validator = RetrieveFrozenFileType_validator
 EventType._team_folder_change_status_validator = TeamFolderChangeStatusType_validator
 EventType._team_folder_create_validator = TeamFolderCreateType_validator
 EventType._team_folder_downgrade_validator = TeamFolderDowngradeType_validator
@@ -109243,6 +109394,7 @@ EventType._tagmap = {
     "sso_remove_cert": EventType._sso_remove_cert_validator,
     "sso_remove_login_url": EventType._sso_remove_login_url_validator,
     "sso_remove_logout_url": EventType._sso_remove_logout_url_validator,
+    "retrieve_frozen_file": EventType._retrieve_frozen_file_validator,
     "team_folder_change_status": EventType._team_folder_change_status_validator,
     "team_folder_create": EventType._team_folder_create_validator,
     "team_folder_downgrade": EventType._team_folder_downgrade_validator,
@@ -109891,6 +110043,7 @@ EventTypeArg._sso_change_saml_identity_mode_validator = bv.Void()
 EventTypeArg._sso_remove_cert_validator = bv.Void()
 EventTypeArg._sso_remove_login_url_validator = bv.Void()
 EventTypeArg._sso_remove_logout_url_validator = bv.Void()
+EventTypeArg._retrieve_frozen_file_validator = bv.Void()
 EventTypeArg._team_folder_change_status_validator = bv.Void()
 EventTypeArg._team_folder_create_validator = bv.Void()
 EventTypeArg._team_folder_downgrade_validator = bv.Void()
@@ -110536,6 +110689,7 @@ EventTypeArg._tagmap = {
     "sso_remove_cert": EventTypeArg._sso_remove_cert_validator,
     "sso_remove_login_url": EventTypeArg._sso_remove_login_url_validator,
     "sso_remove_logout_url": EventTypeArg._sso_remove_logout_url_validator,
+    "retrieve_frozen_file": EventTypeArg._retrieve_frozen_file_validator,
     "team_folder_change_status": EventTypeArg._team_folder_change_status_validator,
     "team_folder_create": EventTypeArg._team_folder_create_validator,
     "team_folder_downgrade": EventTypeArg._team_folder_downgrade_validator,
@@ -111324,6 +111478,7 @@ EventTypeArg.sso_change_saml_identity_mode = EventTypeArg("sso_change_saml_ident
 EventTypeArg.sso_remove_cert = EventTypeArg("sso_remove_cert")
 EventTypeArg.sso_remove_login_url = EventTypeArg("sso_remove_login_url")
 EventTypeArg.sso_remove_logout_url = EventTypeArg("sso_remove_logout_url")
+EventTypeArg.retrieve_frozen_file = EventTypeArg("retrieve_frozen_file")
 EventTypeArg.team_folder_change_status = EventTypeArg("team_folder_change_status")
 EventTypeArg.team_folder_create = EventTypeArg("team_folder_create")
 EventTypeArg.team_folder_downgrade = EventTypeArg("team_folder_downgrade")
@@ -117716,6 +117871,28 @@ ResellerSupportSessionStartType.description.validator = bv.String()
 ResellerSupportSessionStartType._all_field_names_ = set(["description"])
 ResellerSupportSessionStartType._all_fields_ = [
     ("description", ResellerSupportSessionStartType.description.validator)
+]
+
+RetrieveFrozenFileDetails.src_asset_index.validator = bv.UInt64()
+RetrieveFrozenFileDetails.dest_asset_index.validator = bv.UInt64()
+RetrieveFrozenFileDetails.parent_asset_index.validator = bv.UInt64()
+RetrieveFrozenFileDetails._all_field_names_ = set(
+    [
+        "src_asset_index",
+        "dest_asset_index",
+        "parent_asset_index",
+    ]
+)
+RetrieveFrozenFileDetails._all_fields_ = [
+    ("src_asset_index", RetrieveFrozenFileDetails.src_asset_index.validator),
+    ("dest_asset_index", RetrieveFrozenFileDetails.dest_asset_index.validator),
+    ("parent_asset_index", RetrieveFrozenFileDetails.parent_asset_index.validator),
+]
+
+RetrieveFrozenFileType.description.validator = bv.String()
+RetrieveFrozenFileType._all_field_names_ = set(["description"])
+RetrieveFrozenFileType._all_fields_ = [
+    ("description", RetrieveFrozenFileType.description.validator)
 ]
 
 RewindFolderDetails.rewind_folder_target_ts_ms.validator = common.DropboxTimestamp_validator
