@@ -16522,6 +16522,42 @@ class EventDetails(bb.Union):
         return cls("protect_report_view_details", val)
 
     @classmethod
+    def protect_trusted_collaborators_list_created_details(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_created_details`` tag with value
+        ``val``.
+
+        :param ProtectTrustedCollaboratorsListCreatedDetails val:
+        :rtype: EventDetails
+        """
+        return cls("protect_trusted_collaborators_list_created_details", val)
+
+    @classmethod
+    def protect_trusted_collaborators_list_deleted_details(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_deleted_details`` tag with value
+        ``val``.
+
+        :param ProtectTrustedCollaboratorsListDeletedDetails val:
+        :rtype: EventDetails
+        """
+        return cls("protect_trusted_collaborators_list_deleted_details", val)
+
+    @classmethod
+    def protect_trusted_collaborators_list_modified_details(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_modified_details`` tag with value
+        ``val``.
+
+        :param ProtectTrustedCollaboratorsListModifiedDetails val:
+        :rtype: EventDetails
+        """
+        return cls("protect_trusted_collaborators_list_modified_details", val)
+
+    @classmethod
     def classification_create_report_details(cls, val):
         """
         Create an instance of this class set to the
@@ -22797,6 +22833,30 @@ class EventDetails(bb.Union):
         """
         return self._tag == "protect_report_view_details"
 
+    def is_protect_trusted_collaborators_list_created_details(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_created_details``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_created_details"
+
+    def is_protect_trusted_collaborators_list_deleted_details(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_deleted_details``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_deleted_details"
+
+    def is_protect_trusted_collaborators_list_modified_details(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_modified_details``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_modified_details"
+
     def is_classification_create_report_details(self):
         """
         Check if the union tag is ``classification_create_report_details``.
@@ -28571,6 +28631,38 @@ class EventDetails(bb.Union):
             raise AttributeError("tag 'protect_report_view_details' not set")
         return self._value
 
+    def get_protect_trusted_collaborators_list_created_details(self):
+        """
+        Only call this if :meth:`is_protect_trusted_collaborators_list_created_details` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListCreatedDetails
+        """
+        if not self.is_protect_trusted_collaborators_list_created_details():
+            raise AttributeError("tag 'protect_trusted_collaborators_list_created_details' not set")
+        return self._value
+
+    def get_protect_trusted_collaborators_list_deleted_details(self):
+        """
+        Only call this if :meth:`is_protect_trusted_collaborators_list_deleted_details` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListDeletedDetails
+        """
+        if not self.is_protect_trusted_collaborators_list_deleted_details():
+            raise AttributeError("tag 'protect_trusted_collaborators_list_deleted_details' not set")
+        return self._value
+
+    def get_protect_trusted_collaborators_list_modified_details(self):
+        """
+        Only call this if :meth:`is_protect_trusted_collaborators_list_modified_details` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListModifiedDetails
+        """
+        if not self.is_protect_trusted_collaborators_list_modified_details():
+            raise AttributeError(
+                "tag 'protect_trusted_collaborators_list_modified_details' not set"
+            )
+        return self._value
+
     def get_classification_create_report_details(self):
         """
         Only call this if :meth:`is_classification_create_report_details` is true.
@@ -33048,6 +33140,15 @@ class EventType(bb.Union):
     :ivar EventType.protect_report_view:
         (protect) Viewed a Dropbox Protect report
     :vartype EventType.protect_report_view: ProtectReportViewType
+    :ivar EventType.protect_trusted_collaborators_list_created:
+        (protect) Created a Dropbox Protect trusted collaborators list
+    :vartype EventType.protect_trusted_collaborators_list_created: ProtectTrustedCollaboratorsListCreatedType
+    :ivar EventType.protect_trusted_collaborators_list_deleted:
+        (protect) Deleted a Dropbox Protect trusted collaborators list
+    :vartype EventType.protect_trusted_collaborators_list_deleted: ProtectTrustedCollaboratorsListDeletedType
+    :ivar EventType.protect_trusted_collaborators_list_modified:
+        (protect) Modified a Dropbox Protect trusted collaborators list
+    :vartype EventType.protect_trusted_collaborators_list_modified: ProtectTrustedCollaboratorsListModifiedType
     :ivar EventType.classification_create_report:
         (reports) Created Classification report
     :vartype EventType.classification_create_report: ClassificationCreateReportType
@@ -37428,6 +37529,39 @@ class EventType(bb.Union):
         :rtype: EventType
         """
         return cls("protect_report_view", val)
+
+    @classmethod
+    def protect_trusted_collaborators_list_created(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_created`` tag with value ``val``.
+
+        :param ProtectTrustedCollaboratorsListCreatedType val:
+        :rtype: EventType
+        """
+        return cls("protect_trusted_collaborators_list_created", val)
+
+    @classmethod
+    def protect_trusted_collaborators_list_deleted(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_deleted`` tag with value ``val``.
+
+        :param ProtectTrustedCollaboratorsListDeletedType val:
+        :rtype: EventType
+        """
+        return cls("protect_trusted_collaborators_list_deleted", val)
+
+    @classmethod
+    def protect_trusted_collaborators_list_modified(cls, val):
+        """
+        Create an instance of this class set to the
+        ``protect_trusted_collaborators_list_modified`` tag with value ``val``.
+
+        :param ProtectTrustedCollaboratorsListModifiedType val:
+        :rtype: EventType
+        """
+        return cls("protect_trusted_collaborators_list_modified", val)
 
     @classmethod
     def classification_create_report(cls, val):
@@ -43648,6 +43782,30 @@ class EventType(bb.Union):
         :rtype: bool
         """
         return self._tag == "protect_report_view"
+
+    def is_protect_trusted_collaborators_list_created(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_created``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_created"
+
+    def is_protect_trusted_collaborators_list_deleted(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_deleted``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_deleted"
+
+    def is_protect_trusted_collaborators_list_modified(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_modified``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_modified"
 
     def is_classification_create_report(self):
         """
@@ -50010,6 +50168,42 @@ class EventType(bb.Union):
             raise AttributeError("tag 'protect_report_view' not set")
         return self._value
 
+    def get_protect_trusted_collaborators_list_created(self):
+        """
+        (protect) Created a Dropbox Protect trusted collaborators list
+
+        Only call this if :meth:`is_protect_trusted_collaborators_list_created` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListCreatedType
+        """
+        if not self.is_protect_trusted_collaborators_list_created():
+            raise AttributeError("tag 'protect_trusted_collaborators_list_created' not set")
+        return self._value
+
+    def get_protect_trusted_collaborators_list_deleted(self):
+        """
+        (protect) Deleted a Dropbox Protect trusted collaborators list
+
+        Only call this if :meth:`is_protect_trusted_collaborators_list_deleted` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListDeletedType
+        """
+        if not self.is_protect_trusted_collaborators_list_deleted():
+            raise AttributeError("tag 'protect_trusted_collaborators_list_deleted' not set")
+        return self._value
+
+    def get_protect_trusted_collaborators_list_modified(self):
+        """
+        (protect) Modified a Dropbox Protect trusted collaborators list
+
+        Only call this if :meth:`is_protect_trusted_collaborators_list_modified` is true.
+
+        :rtype: ProtectTrustedCollaboratorsListModifiedType
+        """
+        if not self.is_protect_trusted_collaborators_list_modified():
+            raise AttributeError("tag 'protect_trusted_collaborators_list_modified' not set")
+        return self._value
+
     def get_classification_create_report(self):
         """
         (reports) Created Classification report
@@ -54894,6 +55088,12 @@ class EventTypeArg(bb.Union):
         (protect) Updated a Dropbox Protect policy
     :ivar EventTypeArg.protect_report_view:
         (protect) Viewed a Dropbox Protect report
+    :ivar EventTypeArg.protect_trusted_collaborators_list_created:
+        (protect) Created a Dropbox Protect trusted collaborators list
+    :ivar EventTypeArg.protect_trusted_collaborators_list_deleted:
+        (protect) Deleted a Dropbox Protect trusted collaborators list
+    :ivar EventTypeArg.protect_trusted_collaborators_list_modified:
+        (protect) Modified a Dropbox Protect trusted collaborators list
     :ivar EventTypeArg.classification_create_report:
         (reports) Created Classification report
     :ivar EventTypeArg.classification_create_report_fail:
@@ -56255,6 +56455,12 @@ class EventTypeArg(bb.Union):
     protect_policy_updated = None
     # Attribute is overwritten below the class definition
     protect_report_view = None
+    # Attribute is overwritten below the class definition
+    protect_trusted_collaborators_list_created = None
+    # Attribute is overwritten below the class definition
+    protect_trusted_collaborators_list_deleted = None
+    # Attribute is overwritten below the class definition
+    protect_trusted_collaborators_list_modified = None
     # Attribute is overwritten below the class definition
     classification_create_report = None
     # Attribute is overwritten below the class definition
@@ -59321,6 +59527,30 @@ class EventTypeArg(bb.Union):
         :rtype: bool
         """
         return self._tag == "protect_report_view"
+
+    def is_protect_trusted_collaborators_list_created(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_created``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_created"
+
+    def is_protect_trusted_collaborators_list_deleted(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_deleted``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_deleted"
+
+    def is_protect_trusted_collaborators_list_modified(self):
+        """
+        Check if the union tag is ``protect_trusted_collaborators_list_modified``.
+
+        :rtype: bool
+        """
+        return self._tag == "protect_trusted_collaborators_list_modified"
 
     def is_classification_create_report(self):
         """
@@ -83434,6 +83664,356 @@ class ProtectReportViewType(bb.Struct):
 ProtectReportViewType_validator = bv.Struct(ProtectReportViewType)
 
 
+class ProtectTrustedCollaboratorsListCreatedDetails(bb.Struct):
+    """
+    Created a Dropbox Protect trusted collaborators list.
+
+    :ivar ProtectTrustedCollaboratorsListCreatedDetails.trusted_collaborators_list_id:
+        ID.
+    :ivar ProtectTrustedCollaboratorsListCreatedDetails.name:
+        Name.
+    :ivar ProtectTrustedCollaboratorsListCreatedDetails.domains_added:
+        Domains added to the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListCreatedDetails.emails_added:
+        Email addresses added to the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListCreatedDetails.apps_added:
+        Apps added to the trusted collaborators list: dropbox, google_drive or
+        microsoft.
+    """
+
+    __slots__ = [
+        "_trusted_collaborators_list_id_value",
+        "_name_value",
+        "_domains_added_value",
+        "_emails_added_value",
+        "_apps_added_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(
+        self,
+        trusted_collaborators_list_id=None,
+        name=None,
+        domains_added=None,
+        emails_added=None,
+        apps_added=None,
+    ):
+        self._trusted_collaborators_list_id_value = bb.NOT_SET
+        self._name_value = bb.NOT_SET
+        self._domains_added_value = bb.NOT_SET
+        self._emails_added_value = bb.NOT_SET
+        self._apps_added_value = bb.NOT_SET
+        if trusted_collaborators_list_id is not None:
+            self.trusted_collaborators_list_id = trusted_collaborators_list_id
+        if name is not None:
+            self.name = name
+        if domains_added is not None:
+            self.domains_added = domains_added
+        if emails_added is not None:
+            self.emails_added = emails_added
+        if apps_added is not None:
+            self.apps_added = apps_added
+
+    # Instance attribute type: str (validator is set below)
+    trusted_collaborators_list_id = bb.Attribute("trusted_collaborators_list_id")
+
+    # Instance attribute type: str (validator is set below)
+    name = bb.Attribute("name")
+
+    # Instance attribute type: list of [str] (validator is set below)
+    domains_added = bb.Attribute("domains_added", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    emails_added = bb.Attribute("emails_added", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    apps_added = bb.Attribute("apps_added", nullable=True)
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListCreatedDetails, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListCreatedDetails_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListCreatedDetails
+)
+
+
+class ProtectTrustedCollaboratorsListCreatedType(bb.Struct):
+    __slots__ = [
+        "_description_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, description=None):
+        self._description_value = bb.NOT_SET
+        if description is not None:
+            self.description = description
+
+    # Instance attribute type: str (validator is set below)
+    description = bb.Attribute("description")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListCreatedType, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListCreatedType_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListCreatedType
+)
+
+
+class ProtectTrustedCollaboratorsListDeletedDetails(bb.Struct):
+    """
+    Deleted a Dropbox Protect trusted collaborators list.
+
+    :ivar ProtectTrustedCollaboratorsListDeletedDetails.trusted_collaborators_list_id:
+        ID.
+    :ivar ProtectTrustedCollaboratorsListDeletedDetails.name:
+        Name.
+    :ivar ProtectTrustedCollaboratorsListDeletedDetails.domains_removed:
+        Domains removed from the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListDeletedDetails.emails_removed:
+        Email addresses removed from the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListDeletedDetails.apps_removed:
+        Apps removed from the trusted collaborators list: dropbox, google_drive
+        or microsoft.
+    """
+
+    __slots__ = [
+        "_trusted_collaborators_list_id_value",
+        "_name_value",
+        "_domains_removed_value",
+        "_emails_removed_value",
+        "_apps_removed_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(
+        self,
+        trusted_collaborators_list_id=None,
+        name=None,
+        domains_removed=None,
+        emails_removed=None,
+        apps_removed=None,
+    ):
+        self._trusted_collaborators_list_id_value = bb.NOT_SET
+        self._name_value = bb.NOT_SET
+        self._domains_removed_value = bb.NOT_SET
+        self._emails_removed_value = bb.NOT_SET
+        self._apps_removed_value = bb.NOT_SET
+        if trusted_collaborators_list_id is not None:
+            self.trusted_collaborators_list_id = trusted_collaborators_list_id
+        if name is not None:
+            self.name = name
+        if domains_removed is not None:
+            self.domains_removed = domains_removed
+        if emails_removed is not None:
+            self.emails_removed = emails_removed
+        if apps_removed is not None:
+            self.apps_removed = apps_removed
+
+    # Instance attribute type: str (validator is set below)
+    trusted_collaborators_list_id = bb.Attribute("trusted_collaborators_list_id")
+
+    # Instance attribute type: str (validator is set below)
+    name = bb.Attribute("name")
+
+    # Instance attribute type: list of [str] (validator is set below)
+    domains_removed = bb.Attribute("domains_removed", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    emails_removed = bb.Attribute("emails_removed", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    apps_removed = bb.Attribute("apps_removed", nullable=True)
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListDeletedDetails, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListDeletedDetails_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListDeletedDetails
+)
+
+
+class ProtectTrustedCollaboratorsListDeletedType(bb.Struct):
+    __slots__ = [
+        "_description_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, description=None):
+        self._description_value = bb.NOT_SET
+        if description is not None:
+            self.description = description
+
+    # Instance attribute type: str (validator is set below)
+    description = bb.Attribute("description")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListDeletedType, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListDeletedType_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListDeletedType
+)
+
+
+class ProtectTrustedCollaboratorsListModifiedDetails(bb.Struct):
+    """
+    Modified a Dropbox Protect trusted collaborators list.
+
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.trusted_collaborators_list_id:
+        ID.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.name:
+        Name.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.previous_name:
+        Previous name.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.domains_added:
+        Domains added to the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.emails_added:
+        Email addresses added to the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.apps_added:
+        Apps added to the trusted collaborators list: dropbox, google_drive or
+        microsoft.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.domains_removed:
+        Domains removed from the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.emails_removed:
+        Email addresses removed from the trusted collaborators list.
+    :ivar ProtectTrustedCollaboratorsListModifiedDetails.apps_removed:
+        Apps removed from the trusted collaborators list: dropbox, google_drive
+        or microsoft.
+    """
+
+    __slots__ = [
+        "_trusted_collaborators_list_id_value",
+        "_name_value",
+        "_previous_name_value",
+        "_domains_added_value",
+        "_emails_added_value",
+        "_apps_added_value",
+        "_domains_removed_value",
+        "_emails_removed_value",
+        "_apps_removed_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(
+        self,
+        trusted_collaborators_list_id=None,
+        name=None,
+        previous_name=None,
+        domains_added=None,
+        emails_added=None,
+        apps_added=None,
+        domains_removed=None,
+        emails_removed=None,
+        apps_removed=None,
+    ):
+        self._trusted_collaborators_list_id_value = bb.NOT_SET
+        self._name_value = bb.NOT_SET
+        self._previous_name_value = bb.NOT_SET
+        self._domains_added_value = bb.NOT_SET
+        self._emails_added_value = bb.NOT_SET
+        self._apps_added_value = bb.NOT_SET
+        self._domains_removed_value = bb.NOT_SET
+        self._emails_removed_value = bb.NOT_SET
+        self._apps_removed_value = bb.NOT_SET
+        if trusted_collaborators_list_id is not None:
+            self.trusted_collaborators_list_id = trusted_collaborators_list_id
+        if name is not None:
+            self.name = name
+        if previous_name is not None:
+            self.previous_name = previous_name
+        if domains_added is not None:
+            self.domains_added = domains_added
+        if emails_added is not None:
+            self.emails_added = emails_added
+        if apps_added is not None:
+            self.apps_added = apps_added
+        if domains_removed is not None:
+            self.domains_removed = domains_removed
+        if emails_removed is not None:
+            self.emails_removed = emails_removed
+        if apps_removed is not None:
+            self.apps_removed = apps_removed
+
+    # Instance attribute type: str (validator is set below)
+    trusted_collaborators_list_id = bb.Attribute("trusted_collaborators_list_id")
+
+    # Instance attribute type: str (validator is set below)
+    name = bb.Attribute("name")
+
+    # Instance attribute type: str (validator is set below)
+    previous_name = bb.Attribute("previous_name", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    domains_added = bb.Attribute("domains_added", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    emails_added = bb.Attribute("emails_added", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    apps_added = bb.Attribute("apps_added", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    domains_removed = bb.Attribute("domains_removed", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    emails_removed = bb.Attribute("emails_removed", nullable=True)
+
+    # Instance attribute type: list of [str] (validator is set below)
+    apps_removed = bb.Attribute("apps_removed", nullable=True)
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListModifiedDetails, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListModifiedDetails_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListModifiedDetails
+)
+
+
+class ProtectTrustedCollaboratorsListModifiedType(bb.Struct):
+    __slots__ = [
+        "_description_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, description=None):
+        self._description_value = bb.NOT_SET
+        if description is not None:
+            self.description = description
+
+    # Instance attribute type: str (validator is set below)
+    description = bb.Attribute("description")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ProtectTrustedCollaboratorsListModifiedType, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ProtectTrustedCollaboratorsListModifiedType_validator = bv.Struct(
+    ProtectTrustedCollaboratorsListModifiedType
+)
+
+
 class QuickActionType(bb.Union):
     """
     Quick action type.
@@ -106503,6 +107083,15 @@ EventDetails._protect_policy_deactivated_details_validator = (
 EventDetails._protect_policy_scheduled_details_validator = ProtectPolicyScheduledDetails_validator
 EventDetails._protect_policy_updated_details_validator = ProtectPolicyUpdatedDetails_validator
 EventDetails._protect_report_view_details_validator = ProtectReportViewDetails_validator
+EventDetails._protect_trusted_collaborators_list_created_details_validator = (
+    ProtectTrustedCollaboratorsListCreatedDetails_validator
+)
+EventDetails._protect_trusted_collaborators_list_deleted_details_validator = (
+    ProtectTrustedCollaboratorsListDeletedDetails_validator
+)
+EventDetails._protect_trusted_collaborators_list_modified_details_validator = (
+    ProtectTrustedCollaboratorsListModifiedDetails_validator
+)
 EventDetails._classification_create_report_details_validator = (
     ClassificationCreateReportDetails_validator
 )
@@ -107606,6 +108195,9 @@ EventDetails._tagmap = {
     "protect_policy_scheduled_details": EventDetails._protect_policy_scheduled_details_validator,
     "protect_policy_updated_details": EventDetails._protect_policy_updated_details_validator,
     "protect_report_view_details": EventDetails._protect_report_view_details_validator,
+    "protect_trusted_collaborators_list_created_details": EventDetails._protect_trusted_collaborators_list_created_details_validator,
+    "protect_trusted_collaborators_list_deleted_details": EventDetails._protect_trusted_collaborators_list_deleted_details_validator,
+    "protect_trusted_collaborators_list_modified_details": EventDetails._protect_trusted_collaborators_list_modified_details_validator,
     "classification_create_report_details": EventDetails._classification_create_report_details_validator,
     "classification_create_report_fail_details": EventDetails._classification_create_report_fail_details_validator,
     "emm_create_exceptions_report_details": EventDetails._emm_create_exceptions_report_details_validator,
@@ -108354,6 +108946,15 @@ EventType._protect_policy_deactivated_validator = ProtectPolicyDeactivatedType_v
 EventType._protect_policy_scheduled_validator = ProtectPolicyScheduledType_validator
 EventType._protect_policy_updated_validator = ProtectPolicyUpdatedType_validator
 EventType._protect_report_view_validator = ProtectReportViewType_validator
+EventType._protect_trusted_collaborators_list_created_validator = (
+    ProtectTrustedCollaboratorsListCreatedType_validator
+)
+EventType._protect_trusted_collaborators_list_deleted_validator = (
+    ProtectTrustedCollaboratorsListDeletedType_validator
+)
+EventType._protect_trusted_collaborators_list_modified_validator = (
+    ProtectTrustedCollaboratorsListModifiedType_validator
+)
 EventType._classification_create_report_validator = ClassificationCreateReportType_validator
 EventType._classification_create_report_fail_validator = (
     ClassificationCreateReportFailType_validator
@@ -109218,6 +109819,9 @@ EventType._tagmap = {
     "protect_policy_scheduled": EventType._protect_policy_scheduled_validator,
     "protect_policy_updated": EventType._protect_policy_updated_validator,
     "protect_report_view": EventType._protect_report_view_validator,
+    "protect_trusted_collaborators_list_created": EventType._protect_trusted_collaborators_list_created_validator,
+    "protect_trusted_collaborators_list_deleted": EventType._protect_trusted_collaborators_list_deleted_validator,
+    "protect_trusted_collaborators_list_modified": EventType._protect_trusted_collaborators_list_modified_validator,
     "classification_create_report": EventType._classification_create_report_validator,
     "classification_create_report_fail": EventType._classification_create_report_fail_validator,
     "emm_create_exceptions_report": EventType._emm_create_exceptions_report_validator,
@@ -109867,6 +110471,9 @@ EventTypeArg._protect_policy_deactivated_validator = bv.Void()
 EventTypeArg._protect_policy_scheduled_validator = bv.Void()
 EventTypeArg._protect_policy_updated_validator = bv.Void()
 EventTypeArg._protect_report_view_validator = bv.Void()
+EventTypeArg._protect_trusted_collaborators_list_created_validator = bv.Void()
+EventTypeArg._protect_trusted_collaborators_list_deleted_validator = bv.Void()
+EventTypeArg._protect_trusted_collaborators_list_modified_validator = bv.Void()
 EventTypeArg._classification_create_report_validator = bv.Void()
 EventTypeArg._classification_create_report_fail_validator = bv.Void()
 EventTypeArg._emm_create_exceptions_report_validator = bv.Void()
@@ -110513,6 +111120,9 @@ EventTypeArg._tagmap = {
     "protect_policy_scheduled": EventTypeArg._protect_policy_scheduled_validator,
     "protect_policy_updated": EventTypeArg._protect_policy_updated_validator,
     "protect_report_view": EventTypeArg._protect_report_view_validator,
+    "protect_trusted_collaborators_list_created": EventTypeArg._protect_trusted_collaborators_list_created_validator,
+    "protect_trusted_collaborators_list_deleted": EventTypeArg._protect_trusted_collaborators_list_deleted_validator,
+    "protect_trusted_collaborators_list_modified": EventTypeArg._protect_trusted_collaborators_list_modified_validator,
     "classification_create_report": EventTypeArg._classification_create_report_validator,
     "classification_create_report_fail": EventTypeArg._classification_create_report_fail_validator,
     "emm_create_exceptions_report": EventTypeArg._emm_create_exceptions_report_validator,
@@ -111238,6 +111848,15 @@ EventTypeArg.protect_policy_deactivated = EventTypeArg("protect_policy_deactivat
 EventTypeArg.protect_policy_scheduled = EventTypeArg("protect_policy_scheduled")
 EventTypeArg.protect_policy_updated = EventTypeArg("protect_policy_updated")
 EventTypeArg.protect_report_view = EventTypeArg("protect_report_view")
+EventTypeArg.protect_trusted_collaborators_list_created = EventTypeArg(
+    "protect_trusted_collaborators_list_created"
+)
+EventTypeArg.protect_trusted_collaborators_list_deleted = EventTypeArg(
+    "protect_trusted_collaborators_list_deleted"
+)
+EventTypeArg.protect_trusted_collaborators_list_modified = EventTypeArg(
+    "protect_trusted_collaborators_list_modified"
+)
 EventTypeArg.classification_create_report = EventTypeArg("classification_create_report")
 EventTypeArg.classification_create_report_fail = EventTypeArg("classification_create_report_fail")
 EventTypeArg.emm_create_exceptions_report = EventTypeArg("emm_create_exceptions_report")
@@ -117504,6 +118123,135 @@ ProtectReportViewDetails._all_fields_ = [
 ProtectReportViewType.description.validator = bv.String()
 ProtectReportViewType._all_field_names_ = set(["description"])
 ProtectReportViewType._all_fields_ = [("description", ProtectReportViewType.description.validator)]
+
+ProtectTrustedCollaboratorsListCreatedDetails.trusted_collaborators_list_id.validator = bv.String()
+ProtectTrustedCollaboratorsListCreatedDetails.name.validator = bv.String()
+ProtectTrustedCollaboratorsListCreatedDetails.domains_added.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListCreatedDetails.emails_added.validator = bv.Nullable(
+    bv.List(EmailAddress_validator)
+)
+ProtectTrustedCollaboratorsListCreatedDetails.apps_added.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListCreatedDetails._all_field_names_ = set(
+    [
+        "trusted_collaborators_list_id",
+        "name",
+        "domains_added",
+        "emails_added",
+        "apps_added",
+    ]
+)
+ProtectTrustedCollaboratorsListCreatedDetails._all_fields_ = [
+    (
+        "trusted_collaborators_list_id",
+        ProtectTrustedCollaboratorsListCreatedDetails.trusted_collaborators_list_id.validator,
+    ),
+    ("name", ProtectTrustedCollaboratorsListCreatedDetails.name.validator),
+    ("domains_added", ProtectTrustedCollaboratorsListCreatedDetails.domains_added.validator),
+    ("emails_added", ProtectTrustedCollaboratorsListCreatedDetails.emails_added.validator),
+    ("apps_added", ProtectTrustedCollaboratorsListCreatedDetails.apps_added.validator),
+]
+
+ProtectTrustedCollaboratorsListCreatedType.description.validator = bv.String()
+ProtectTrustedCollaboratorsListCreatedType._all_field_names_ = set(["description"])
+ProtectTrustedCollaboratorsListCreatedType._all_fields_ = [
+    ("description", ProtectTrustedCollaboratorsListCreatedType.description.validator)
+]
+
+ProtectTrustedCollaboratorsListDeletedDetails.trusted_collaborators_list_id.validator = bv.String()
+ProtectTrustedCollaboratorsListDeletedDetails.name.validator = bv.String()
+ProtectTrustedCollaboratorsListDeletedDetails.domains_removed.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListDeletedDetails.emails_removed.validator = bv.Nullable(
+    bv.List(EmailAddress_validator)
+)
+ProtectTrustedCollaboratorsListDeletedDetails.apps_removed.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListDeletedDetails._all_field_names_ = set(
+    [
+        "trusted_collaborators_list_id",
+        "name",
+        "domains_removed",
+        "emails_removed",
+        "apps_removed",
+    ]
+)
+ProtectTrustedCollaboratorsListDeletedDetails._all_fields_ = [
+    (
+        "trusted_collaborators_list_id",
+        ProtectTrustedCollaboratorsListDeletedDetails.trusted_collaborators_list_id.validator,
+    ),
+    ("name", ProtectTrustedCollaboratorsListDeletedDetails.name.validator),
+    ("domains_removed", ProtectTrustedCollaboratorsListDeletedDetails.domains_removed.validator),
+    ("emails_removed", ProtectTrustedCollaboratorsListDeletedDetails.emails_removed.validator),
+    ("apps_removed", ProtectTrustedCollaboratorsListDeletedDetails.apps_removed.validator),
+]
+
+ProtectTrustedCollaboratorsListDeletedType.description.validator = bv.String()
+ProtectTrustedCollaboratorsListDeletedType._all_field_names_ = set(["description"])
+ProtectTrustedCollaboratorsListDeletedType._all_fields_ = [
+    ("description", ProtectTrustedCollaboratorsListDeletedType.description.validator)
+]
+
+ProtectTrustedCollaboratorsListModifiedDetails.trusted_collaborators_list_id.validator = bv.String()
+ProtectTrustedCollaboratorsListModifiedDetails.name.validator = bv.String()
+ProtectTrustedCollaboratorsListModifiedDetails.previous_name.validator = bv.Nullable(bv.String())
+ProtectTrustedCollaboratorsListModifiedDetails.domains_added.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListModifiedDetails.emails_added.validator = bv.Nullable(
+    bv.List(EmailAddress_validator)
+)
+ProtectTrustedCollaboratorsListModifiedDetails.apps_added.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListModifiedDetails.domains_removed.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListModifiedDetails.emails_removed.validator = bv.Nullable(
+    bv.List(EmailAddress_validator)
+)
+ProtectTrustedCollaboratorsListModifiedDetails.apps_removed.validator = bv.Nullable(
+    bv.List(bv.String())
+)
+ProtectTrustedCollaboratorsListModifiedDetails._all_field_names_ = set(
+    [
+        "trusted_collaborators_list_id",
+        "name",
+        "previous_name",
+        "domains_added",
+        "emails_added",
+        "apps_added",
+        "domains_removed",
+        "emails_removed",
+        "apps_removed",
+    ]
+)
+ProtectTrustedCollaboratorsListModifiedDetails._all_fields_ = [
+    (
+        "trusted_collaborators_list_id",
+        ProtectTrustedCollaboratorsListModifiedDetails.trusted_collaborators_list_id.validator,
+    ),
+    ("name", ProtectTrustedCollaboratorsListModifiedDetails.name.validator),
+    ("previous_name", ProtectTrustedCollaboratorsListModifiedDetails.previous_name.validator),
+    ("domains_added", ProtectTrustedCollaboratorsListModifiedDetails.domains_added.validator),
+    ("emails_added", ProtectTrustedCollaboratorsListModifiedDetails.emails_added.validator),
+    ("apps_added", ProtectTrustedCollaboratorsListModifiedDetails.apps_added.validator),
+    ("domains_removed", ProtectTrustedCollaboratorsListModifiedDetails.domains_removed.validator),
+    ("emails_removed", ProtectTrustedCollaboratorsListModifiedDetails.emails_removed.validator),
+    ("apps_removed", ProtectTrustedCollaboratorsListModifiedDetails.apps_removed.validator),
+]
+
+ProtectTrustedCollaboratorsListModifiedType.description.validator = bv.String()
+ProtectTrustedCollaboratorsListModifiedType._all_field_names_ = set(["description"])
+ProtectTrustedCollaboratorsListModifiedType._all_fields_ = [
+    ("description", ProtectTrustedCollaboratorsListModifiedType.description.validator)
+]
 
 QuickActionType._delete_shared_link_validator = bv.Void()
 QuickActionType._reset_password_validator = bv.Void()
