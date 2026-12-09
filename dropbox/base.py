@@ -4736,8 +4736,9 @@ class DropboxBase(object):
         ``ExtractType.markdown`` instead, which takes the same options. This
         route will be turned off by December 31, 2026. Asynchronous
         document-to-markdown conversion for supported file formats. Supported
-        formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet,
-        .ods, .pdf. Files in other formats fail with
+        formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper,
+        .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip.
+        Files in other formats fail with
         ``MarkdownConversionApiV2Error.user_error``. Size limit: the source file
         must be at most 50 MB. Larger files fail with
         ``MarkdownConversionApiV2Error.user_error``. The markdown is not

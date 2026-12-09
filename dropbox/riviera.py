@@ -1730,8 +1730,9 @@ class ExtractType(bb.Union):
 
     :ivar ExtractType.markdown:
         Convert a document to markdown, preserving structure such as headings,
-        lists, and tables. Supported formats: .binder, .docx, .html, .paper,
-        .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB.
+        lists, and tables. Supported formats: .binder, .csv, .docx, .eml, .htm,
+        .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx,
+        .gsheet, .ods, .pdf, .zip. At most 50 MB.
     :vartype ExtractType.markdown: MarkdownExtractOptions
     :ivar ExtractType.text:
         Extract the plain text of a document. Supported formats: .doc, .docx,
@@ -1870,8 +1871,9 @@ class ExtractType(bb.Union):
     def get_markdown(self):
         """
         Convert a document to markdown, preserving structure such as headings,
-        lists, and tables. Supported formats: .binder, .docx, .html, .paper,
-        .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB.
+        lists, and tables. Supported formats: .binder, .csv, .docx, .eml, .htm,
+        .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx,
+        .gsheet, .ods, .pdf, .zip. At most 50 MB.
 
         Only call this if :meth:`is_markdown` is true.
 
