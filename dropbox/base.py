@@ -4576,7 +4576,7 @@ class DropboxBase(object):
         self._save_body_to_file(download_path, r[1])
         return r[0]
 
-    def riviera_extract_async(self, extract_type, file_id_or_url=None):
+    def riviera_extract_async(self, extract_type, file_id_or_url=None, url_file_type=""):
         """
         Asynchronous content extraction from a single file. One route covers
         every Riviera extraction. Name the source file in `file_id_or_url`, and
@@ -4605,9 +4605,18 @@ class DropboxBase(object):
         :param extract_type: What to extract, and that extraction's options.
             Required.
         :type extract_type: :class:`dropbox.riviera.ExtractType`
+        :param url_file_type: The file type of an external `url` source, as a
+            file extension without the dot, such as "pdf" or "mp3". An external
+            URL is otherwise typed by the extension at the end of its path, so
+            set this when the path has none, as with an object key like
+            "raw/0001". When set, it is used instead of the path's extension,
+            and it must be a type the requested `extract_type` supports. Dropbox
+            files and shared links are typed by their file name, so it is not
+            used for them.
+        :type url_file_type: str
         :rtype: :class:`dropbox.async_.LaunchResultBase`
         """
-        arg = riviera.ExtractArgs(extract_type, file_id_or_url)
+        arg = riviera.ExtractArgs(extract_type, file_id_or_url, url_file_type)
         r = self.request(
             riviera.extract_async,
             "riviera",

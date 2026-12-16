@@ -1371,28 +1371,43 @@ class ExtractArgs(bb.Struct):
         `extract_type` supports; see `ExtractType` for the per-type lists.
     :ivar ExtractArgs.extract_type:
         What to extract, and that extraction's options. Required.
+    :ivar ExtractArgs.url_file_type:
+        The file type of an external `url` source, as a file extension without
+        the dot, such as "pdf" or "mp3". An external URL is otherwise typed by
+        the extension at the end of its path, so set this when the path has
+        none, as with an object key like "raw/0001". When set, it is used
+        instead of the path's extension, and it must be a type the requested
+        `extract_type` supports. Dropbox files and shared links are typed by
+        their file name, so it is not used for them.
     """
 
     __slots__ = [
         "_file_id_or_url_value",
         "_extract_type_value",
+        "_url_file_type_value",
     ]
 
     _has_required_fields = True
 
-    def __init__(self, extract_type=None, file_id_or_url=None):
+    def __init__(self, extract_type=None, file_id_or_url=None, url_file_type=None):
         self._file_id_or_url_value = bb.NOT_SET
         self._extract_type_value = bb.NOT_SET
+        self._url_file_type_value = bb.NOT_SET
         if file_id_or_url is not None:
             self.file_id_or_url = file_id_or_url
         if extract_type is not None:
             self.extract_type = extract_type
+        if url_file_type is not None:
+            self.url_file_type = url_file_type
 
     # Instance attribute type: FileIdOrUrl (validator is set below)
     file_id_or_url = bb.Attribute("file_id_or_url", nullable=True, user_defined=True)
 
     # Instance attribute type: ExtractType (validator is set below)
     extract_type = bb.Attribute("extract_type", user_defined=True)
+
+    # Instance attribute type: str (validator is set below)
+    url_file_type = bb.Attribute("url_file_type")
 
     def _process_custom_annotations(self, annotation_type, field_path, processor):
         super(ExtractArgs, self)._process_custom_annotations(annotation_type, field_path, processor)
@@ -1971,6 +1986,8 @@ class FileIdOrUrl(bb.Union):
         as well. - Other URLs are fetched by Dropbox's servers, so they must be
         reachable from the public internet -- not only from the calling
         application's network -- and must point at a supported file extension.
+        `extract_async` also takes the file type separately, for a URL whose
+        path has no extension.
     :vartype FileIdOrUrl.url: str
     :ivar FileIdOrUrl.path:
         An absolute Dropbox path, e.g. "/folder/example.pdf".
@@ -2070,6 +2087,8 @@ class FileIdOrUrl(bb.Union):
         as well. - Other URLs are fetched by Dropbox's servers, so they must be
         reachable from the public internet -- not only from the calling
         application's network -- and must point at a supported file extension.
+        `extract_async` also takes the file type separately, for a URL whose
+        path has no extension.
 
         Only call this if :meth:`is_url` is true.
 
@@ -6264,15 +6283,18 @@ ExtractApiV2Error.other = ExtractApiV2Error("other")
 
 ExtractArgs.file_id_or_url.validator = bv.Nullable(FileIdOrUrl_validator)
 ExtractArgs.extract_type.validator = ExtractType_validator
+ExtractArgs.url_file_type.validator = bv.String(max_length=16, pattern="^[A-Za-z0-9]*$")
 ExtractArgs._all_field_names_ = set(
     [
         "file_id_or_url",
         "extract_type",
+        "url_file_type",
     ]
 )
 ExtractArgs._all_fields_ = [
     ("file_id_or_url", ExtractArgs.file_id_or_url.validator),
     ("extract_type", ExtractArgs.extract_type.validator),
+    ("url_file_type", ExtractArgs.url_file_type.validator),
 ]
 
 ExtractAsyncCheckResult._in_progress_validator = bv.Void()
@@ -7152,6 +7174,7 @@ ApiTranscriptSegment.end_time.default = 0.0
 DownloadTransformOutputResult.size.default = 0
 DownloadTransformOutputResult.format.default = ""
 DownloadTransformOutputResult.mime_type.default = ""
+ExtractArgs.url_file_type.default = ""
 GetKeyframesArgs.scene_change_threshold.default = 0.0
 GetKeyframesArgs.include_images.default = False
 GetMarkdownArgs.enable_ocr.default = False
