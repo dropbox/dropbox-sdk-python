@@ -18633,6 +18633,17 @@ class EventDetails(bb.Union):
         return cls("team_selective_sync_settings_changed_details", val)
 
     @classmethod
+    def thaw_team_folder_details(cls, val):
+        """
+        Create an instance of this class set to the ``thaw_team_folder_details``
+        tag with value ``val``.
+
+        :param ThawTeamFolderDetails val:
+        :rtype: EventDetails
+        """
+        return cls("thaw_team_folder_details", val)
+
+    @classmethod
     def account_capture_change_policy_details(cls, val):
         """
         Create an instance of this class set to the
@@ -24363,6 +24374,14 @@ class EventDetails(bb.Union):
         :rtype: bool
         """
         return self._tag == "team_selective_sync_settings_changed_details"
+
+    def is_thaw_team_folder_details(self):
+        """
+        Check if the union tag is ``thaw_team_folder_details``.
+
+        :rtype: bool
+        """
+        return self._tag == "thaw_team_folder_details"
 
     def is_account_capture_change_policy_details(self):
         """
@@ -30566,6 +30585,16 @@ class EventDetails(bb.Union):
             raise AttributeError("tag 'team_selective_sync_settings_changed_details' not set")
         return self._value
 
+    def get_thaw_team_folder_details(self):
+        """
+        Only call this if :meth:`is_thaw_team_folder_details` is true.
+
+        :rtype: ThawTeamFolderDetails
+        """
+        if not self.is_thaw_team_folder_details():
+            raise AttributeError("tag 'thaw_team_folder_details' not set")
+        return self._value
+
     def get_account_capture_change_policy_details(self):
         """
         Only call this if :meth:`is_account_capture_change_policy_details` is true.
@@ -33766,6 +33795,9 @@ class EventType(bb.Union):
     :ivar EventType.team_selective_sync_settings_changed:
         (team_folders) Changed sync default
     :vartype EventType.team_selective_sync_settings_changed: TeamSelectiveSyncSettingsChangedType
+    :ivar EventType.thaw_team_folder:
+        (team_folders) Thawed team folder
+    :vartype EventType.thaw_team_folder: ThawTeamFolderType
     :ivar EventType.account_capture_change_policy:
         (team_policies) Changed account capture setting on team domain
     :vartype EventType.account_capture_change_policy: AccountCaptureChangePolicyType
@@ -39658,6 +39690,17 @@ class EventType(bb.Union):
         return cls("team_selective_sync_settings_changed", val)
 
     @classmethod
+    def thaw_team_folder(cls, val):
+        """
+        Create an instance of this class set to the ``thaw_team_folder`` tag
+        with value ``val``.
+
+        :param ThawTeamFolderType val:
+        :rtype: EventType
+        """
+        return cls("thaw_team_folder", val)
+
+    @classmethod
     def account_capture_change_policy(cls, val):
         """
         Create an instance of this class set to the
@@ -45345,6 +45388,14 @@ class EventType(bb.Union):
         :rtype: bool
         """
         return self._tag == "team_selective_sync_settings_changed"
+
+    def is_thaw_team_folder(self):
+        """
+        Check if the union tag is ``thaw_team_folder``.
+
+        :rtype: bool
+        """
+        return self._tag == "thaw_team_folder"
 
     def is_account_capture_change_policy(self):
         """
@@ -52528,6 +52579,18 @@ class EventType(bb.Union):
             raise AttributeError("tag 'team_selective_sync_settings_changed' not set")
         return self._value
 
+    def get_thaw_team_folder(self):
+        """
+        (team_folders) Thawed team folder
+
+        Only call this if :meth:`is_thaw_team_folder` is true.
+
+        :rtype: ThawTeamFolderType
+        """
+        if not self.is_thaw_team_folder():
+            raise AttributeError("tag 'thaw_team_folder' not set")
+        return self._value
+
     def get_account_capture_change_policy(self):
         """
         (team_policies) Changed account capture setting on team domain
@@ -55558,6 +55621,8 @@ class EventTypeArg(bb.Union):
         (team_folders) Changed team folder space limit notification target
     :ivar EventTypeArg.team_selective_sync_settings_changed:
         (team_folders) Changed sync default
+    :ivar EventTypeArg.thaw_team_folder:
+        (team_folders) Thawed team folder
     :ivar EventTypeArg.account_capture_change_policy:
         (team_policies) Changed account capture setting on team domain
     :ivar EventTypeArg.admin_email_reminders_changed:
@@ -56900,6 +56965,8 @@ class EventTypeArg(bb.Union):
     team_folder_space_limits_change_notification_target = None
     # Attribute is overwritten below the class definition
     team_selective_sync_settings_changed = None
+    # Attribute is overwritten below the class definition
+    thaw_team_folder = None
     # Attribute is overwritten below the class definition
     account_capture_change_policy = None
     # Attribute is overwritten below the class definition
@@ -61114,6 +61181,14 @@ class EventTypeArg(bb.Union):
         :rtype: bool
         """
         return self._tag == "team_selective_sync_settings_changed"
+
+    def is_thaw_team_folder(self):
+        """
+        Check if the union tag is ``thaw_team_folder``.
+
+        :rtype: bool
+        """
+        return self._tag == "thaw_team_folder"
 
     def is_account_capture_change_policy(self):
         """
@@ -101703,6 +101778,51 @@ class TfaResetType(bb.Struct):
 TfaResetType_validator = bv.Struct(TfaResetType)
 
 
+class ThawTeamFolderDetails(bb.Struct):
+    """
+    Thawed team folder.
+    """
+
+    __slots__ = []
+
+    _has_required_fields = False
+
+    def __init__(self):
+        pass
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ThawTeamFolderDetails, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ThawTeamFolderDetails_validator = bv.Struct(ThawTeamFolderDetails)
+
+
+class ThawTeamFolderType(bb.Struct):
+    __slots__ = [
+        "_description_value",
+    ]
+
+    _has_required_fields = True
+
+    def __init__(self, description=None):
+        self._description_value = bb.NOT_SET
+        if description is not None:
+            self.description = description
+
+    # Instance attribute type: str (validator is set below)
+    description = bb.Attribute("description")
+
+    def _process_custom_annotations(self, annotation_type, field_path, processor):
+        super(ThawTeamFolderType, self)._process_custom_annotations(
+            annotation_type, field_path, processor
+        )
+
+
+ThawTeamFolderType_validator = bv.Struct(ThawTeamFolderType)
+
+
 class TimeUnit(bb.Union):
     """
     This class acts as a tagged union. Only one of the ``is_*`` methods will
@@ -107599,6 +107719,7 @@ EventDetails._team_folder_space_limits_change_notification_target_details_valida
 EventDetails._team_selective_sync_settings_changed_details_validator = (
     TeamSelectiveSyncSettingsChangedDetails_validator
 )
+EventDetails._thaw_team_folder_details_validator = ThawTeamFolderDetails_validator
 EventDetails._account_capture_change_policy_details_validator = (
     AccountCaptureChangePolicyDetails_validator
 )
@@ -108506,6 +108627,7 @@ EventDetails._tagmap = {
     "team_folder_space_limits_change_limit_details": EventDetails._team_folder_space_limits_change_limit_details_validator,
     "team_folder_space_limits_change_notification_target_details": EventDetails._team_folder_space_limits_change_notification_target_details_validator,
     "team_selective_sync_settings_changed_details": EventDetails._team_selective_sync_settings_changed_details_validator,
+    "thaw_team_folder_details": EventDetails._thaw_team_folder_details_validator,
     "account_capture_change_policy_details": EventDetails._account_capture_change_policy_details_validator,
     "admin_email_reminders_changed_details": EventDetails._admin_email_reminders_changed_details_validator,
     "ai_third_party_sharing_dropbox_base_policy_changed_details": EventDetails._ai_third_party_sharing_dropbox_base_policy_changed_details_validator,
@@ -109346,6 +109468,7 @@ EventType._team_folder_space_limits_change_notification_target_validator = (
 EventType._team_selective_sync_settings_changed_validator = (
     TeamSelectiveSyncSettingsChangedType_validator
 )
+EventType._thaw_team_folder_validator = ThawTeamFolderType_validator
 EventType._account_capture_change_policy_validator = AccountCaptureChangePolicyType_validator
 EventType._admin_email_reminders_changed_validator = AdminEmailRemindersChangedType_validator
 EventType._ai_third_party_sharing_dropbox_base_policy_changed_validator = (
@@ -110132,6 +110255,7 @@ EventType._tagmap = {
     "team_folder_space_limits_change_limit": EventType._team_folder_space_limits_change_limit_validator,
     "team_folder_space_limits_change_notification_target": EventType._team_folder_space_limits_change_notification_target_validator,
     "team_selective_sync_settings_changed": EventType._team_selective_sync_settings_changed_validator,
+    "thaw_team_folder": EventType._thaw_team_folder_validator,
     "account_capture_change_policy": EventType._account_capture_change_policy_validator,
     "admin_email_reminders_changed": EventType._admin_email_reminders_changed_validator,
     "ai_third_party_sharing_dropbox_base_policy_changed": EventType._ai_third_party_sharing_dropbox_base_policy_changed_validator,
@@ -110785,6 +110909,7 @@ EventTypeArg._team_folder_space_limits_change_caps_type_validator = bv.Void()
 EventTypeArg._team_folder_space_limits_change_limit_validator = bv.Void()
 EventTypeArg._team_folder_space_limits_change_notification_target_validator = bv.Void()
 EventTypeArg._team_selective_sync_settings_changed_validator = bv.Void()
+EventTypeArg._thaw_team_folder_validator = bv.Void()
 EventTypeArg._account_capture_change_policy_validator = bv.Void()
 EventTypeArg._admin_email_reminders_changed_validator = bv.Void()
 EventTypeArg._ai_third_party_sharing_dropbox_base_policy_changed_validator = bv.Void()
@@ -111435,6 +111560,7 @@ EventTypeArg._tagmap = {
     "team_folder_space_limits_change_limit": EventTypeArg._team_folder_space_limits_change_limit_validator,
     "team_folder_space_limits_change_notification_target": EventTypeArg._team_folder_space_limits_change_notification_target_validator,
     "team_selective_sync_settings_changed": EventTypeArg._team_selective_sync_settings_changed_validator,
+    "thaw_team_folder": EventTypeArg._thaw_team_folder_validator,
     "account_capture_change_policy": EventTypeArg._account_capture_change_policy_validator,
     "admin_email_reminders_changed": EventTypeArg._admin_email_reminders_changed_validator,
     "ai_third_party_sharing_dropbox_base_policy_changed": EventTypeArg._ai_third_party_sharing_dropbox_base_policy_changed_validator,
@@ -112242,6 +112368,7 @@ EventTypeArg.team_folder_space_limits_change_notification_target = EventTypeArg(
 EventTypeArg.team_selective_sync_settings_changed = EventTypeArg(
     "team_selective_sync_settings_changed"
 )
+EventTypeArg.thaw_team_folder = EventTypeArg("thaw_team_folder")
 EventTypeArg.account_capture_change_policy = EventTypeArg("account_capture_change_policy")
 EventTypeArg.admin_email_reminders_changed = EventTypeArg("admin_email_reminders_changed")
 EventTypeArg.ai_third_party_sharing_dropbox_base_policy_changed = EventTypeArg(
@@ -123070,6 +123197,13 @@ TfaResetDetails._all_fields_ = []
 TfaResetType.description.validator = bv.String()
 TfaResetType._all_field_names_ = set(["description"])
 TfaResetType._all_fields_ = [("description", TfaResetType.description.validator)]
+
+ThawTeamFolderDetails._all_field_names_ = set([])
+ThawTeamFolderDetails._all_fields_ = []
+
+ThawTeamFolderType.description.validator = bv.String()
+ThawTeamFolderType._all_field_names_ = set(["description"])
+ThawTeamFolderType._all_fields_ = [("description", ThawTeamFolderType.description.validator)]
 
 TimeUnit._days_validator = bv.Void()
 TimeUnit._hours_validator = bv.Void()
